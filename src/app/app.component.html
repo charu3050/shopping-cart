@@ -1,0 +1,21 @@
+<h1>App Component!</h1>
+<h2>Fork this before doing any work</h2>
+
+
+<h2>Shopping Cart</h2>
+
+<button (click)="addSampleProduct()">Add Random Product</button>
+
+<div>
+  <strong>Total Items:</strong> {{ totalCount$ | async }}
+</div>
+<div>
+  <strong>Total Price:</strong> {{ totalPrice$ | async | currency }}
+</div>
+
+<ul>
+  <li *ngFor="let item of cart$ | async">
+    {{ item.name }} - {{ item.price | currency }}
+    <button (click)="removeProduct(item.id)">Remove</button>
+  </li>
+</ul>
